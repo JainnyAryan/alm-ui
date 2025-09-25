@@ -1,0 +1,27 @@
+<h2>Bank Activity Records</h2>
+
+<oj-table
+        aria-label="Bank Activity Records Table"
+        data="[[bankActivityDataProvider]]"
+        columns='[
+    {"headerText": "Record ID", "field": "recordId"},
+    {"headerText": "Reserves", "field": "bankAssetsDto.reserves"},
+    {"headerText": "Exposure Limit", "field": "bankAssetsDto.exposureLimit"},
+    {"headerText": "Current Exposure", "field": "bankAssetsDto.currentExposure"},
+    {"headerText": "Average Risk Factor", "field": "bankAssetsDto.avgRiskFactor"},
+    {"headerText": "Last Update", "field": "bankAssetsDto.lastUpdate"},
+    {"headerText": "Lending Status", "field": "lendingStatus"}
+  ]'>
+</oj-table>
+
+<oj-button on-oj-action="[[fetchBankActivityRecords]]" class="oj-sm-margin-2x-top">
+    Refresh Records
+</oj-button>
+
+<div class="oj-sm-margin-2x-top">
+    <oj-bind-if test="[[errorMessage() !== '']]">
+        <oj-message-summary>
+            <oj-bind-text value="[[errorMessage]]"></oj-bind-text>
+        </oj-message-summary>
+    </oj-bind-if>
+</div>

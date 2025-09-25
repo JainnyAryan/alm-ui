@@ -1,0 +1,28 @@
+<div id="assetListView" class="oj-flex oj-sm-padding-4x">
+    <div class="oj-flex-item oj-sm-12 oj-md-10 oj-lg-8">
+        <h2 class="oj-text-primary">Assets List</h2>
+
+        <div class="oj-flex oj-sm-margin-2x-top oj-sm-margin-2x-bottom">
+            <oj-button id="fetchBtn" on-oj-action="[[fetchAssets]]">
+                Get Assets
+            </oj-button>
+        </div>
+
+        <oj-table
+                aria-label="Assets Table"
+                data="[[dataProvider]]"
+                columns="[[columns]]"
+                column-header-click-action="none"
+                class="oj-sm-margin-top"
+        >
+        </oj-table>
+
+        <div class="oj-sm-margin-2x-top">
+            <oj-bind-if test="[[errorMessage() !== '']]">
+                <oj-message-summary type="error" role="alert">
+                    <oj-bind-text value="[[errorMessage]]"></oj-bind-text>
+                </oj-message-summary>
+            </oj-bind-if>
+        </div>
+    </div>
+</div>

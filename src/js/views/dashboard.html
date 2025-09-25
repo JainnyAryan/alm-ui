@@ -1,0 +1,73 @@
+<div class="oj-flex oj-sm-padding-4x oj-flex-wrap oj-sm-gap-4" style="justify-content: center;">
+
+    <!-- Bank Asset Overview (full width) -->
+    <div class="oj-flex-item oj-sm-12 oj-md-12 oj-panel oj-panel-elevated" style="padding: 24px; border-radius: 10px; max-width: 960px;">
+        <h2 class="oj-text-primary" style="margin-bottom: 1rem; font-weight: 600;">Bank Asset Overview</h2>
+        <div style="border-bottom: 1px solid #e0e0e0; margin-bottom: 1.5rem;"></div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; row-gap: 12px; column-gap: 20px; color: #333;">
+            <div style="font-weight: 500; color: #666;">Reserves:</div>
+            <div data-bind="text: formatCurrency(latestRecord() && latestRecord().bankAssetsDto.reserves)" style="font-weight: 600; color: #005b96;"></div>
+
+            <div style="font-weight: 500; color: #666;">Exposure Limit:</div>
+            <div data-bind="text: formatCurrency(latestRecord() && latestRecord().bankAssetsDto.exposureLimit)" style="font-weight: 600; color: #005b96;"></div>
+
+            <div style="font-weight: 500; color: #666;">Current Exposure:</div>
+            <div data-bind="text: formatCurrency(latestRecord() && latestRecord().bankAssetsDto.currentExposure)" style="font-weight: 600; color: #b23c17;"></div>
+
+            <div style="font-weight: 500; color: #666;">Average Risk Factor:</div>
+            <div data-bind="text: latestRecord() && latestRecord().bankAssetsDto.avgRiskFactor" style="font-weight: 600;"></div>
+
+            <div style="font-weight: 500; color: #666;">Last Update:</div>
+            <div data-bind="text: formatDate(latestRecord() && latestRecord().bankAssetsDto.lastUpdate)" style="font-weight: 600;"></div>
+
+            <div style="font-weight: 500; color: #666;">Lending Status:</div>
+            <div data-bind="text: latestRecord() && latestRecord().lendingStatus" style="font-weight: 600;"></div>
+        </div>
+    </div>
+
+    <!-- Metrics Over Time (full width below Bank Asset Overview) -->
+    <div class="oj-flex-item oj-sm-12 oj-md-12 oj-panel oj-panel-elevated" style="padding: 24px; border-radius: 10px; max-width: 960px;">
+        <h2 class="oj-text-primary" style="margin-bottom: 1rem; font-weight: 600;">Metrics Over Time</h2>
+        <div style="height: 350px;">
+            <oj-chart
+                    type="line"
+                    stacked="off"
+                    orientation="vertical"
+                    groups="[[lineGroups]]"
+                    series="[[lineSeries]]"
+                    style="height: 100%; width: 100%;"
+            >
+            </oj-chart>
+        </div>
+    </div>
+
+    <!-- Exposure Breakdown (pie chart) side by side with Assets Comparison (bar chart) -->
+    <div class="oj-flex-item oj-sm-12 oj-md-6 oj-panel oj-panel-elevated" style="padding: 24px; border-radius: 10px; max-width: 480px;">
+        <h2 class="oj-text-primary" style="margin-bottom: 1rem; font-weight: 600;">Exposure Breakdown</h2>
+        <div style="height: 300px;">
+            <oj-chart
+                    type="pie"
+                    groups="[[pieRemainingExposureGroups]]"
+                    series="[[pieRemainingExposureSeries]]"
+                    style="height: 100%; width: 100%;"
+            >
+            </oj-chart>
+        </div>
+    </div>
+
+    <div class="oj-flex-item oj-sm-12 oj-md-6 oj-panel oj-panel-elevated" style="padding: 24px; border-radius: 10px; max-width: 480px;">
+        <h2 class="oj-text-primary" style="margin-bottom: 1rem; font-weight: 600;">Assets Comparison</h2>
+        <div style="height: 300px;">
+            <oj-chart
+                    type="bar"
+                    stacked="off"
+                    orientation="vertical"
+                    groups="[[barGroups]]"
+                    series="[[barSeries]]"
+                    style="height: 100%; width: 100%;"
+            >
+            </oj-chart>
+        </div>
+    </div>
+
+</div>

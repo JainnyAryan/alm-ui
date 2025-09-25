@@ -1,0 +1,38 @@
+<div id="cashDepositAccountView" class="oj-flex oj-sm-padding-4x">
+    <div class="oj-flex-item oj-sm-12 oj-md-6">
+        <h2 class="oj-text-primary">Create Cash Deposit Account</h2>
+
+        <oj-form-layout label-edge="top" max-columns="1">
+
+            <oj-input-number label-hint="Customer ID" value="{{accountData.customerId}}" required="true"></oj-input-number>
+
+            <oj-input-text label-hint="Liability Type" value="cash" readonly></oj-input-text>
+
+            <oj-input-number label-hint="Annual Interest Rate (%)" value="{{accountData.annualInterestRate}}" required="true" step="0.01" min="0"></oj-input-number>
+
+            <oj-label>
+                Interest Pay Back Date
+            </oj-label>
+            <oj-c-date-picker
+                    label="Interest Pay Back Date"
+                    value="{{accountData.interestPayBackDate}}"
+                    required
+                    min="[[minInterestPayBackDate]]">
+            </oj-c-date-picker>
+
+
+        </oj-form-layout>
+
+        <oj-button on-oj-action="[[submitCreateAccount]]" class="oj-sm-margin-2x-top">
+            Create Account
+        </oj-button>
+
+        <div class="oj-sm-margin-2x-top">
+            <oj-bind-if test="[[submitMessage() !== '']]">
+                <oj-message-summary>
+                    <oj-bind-text value="[[submitMessage]]"></oj-bind-text>
+                </oj-message-summary>
+            </oj-bind-if>
+        </div>
+    </div>
+</div>

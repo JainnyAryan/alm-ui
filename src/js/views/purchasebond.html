@@ -1,0 +1,75 @@
+<div class="oj-flex oj-sm-padding-4x" style="width: 100%;">
+    <div class="oj-flex-item oj-sm-12 oj-md-6">
+        <h2 class="oj-text-primary" style="margin-bottom: 1.5rem;">Purchase Bond</h2>
+
+        <oj-form-layout label-edge="top" max-columns="1" style="gap: 1rem;">
+            <oj-input-number
+                    label-hint="Customer ID"
+                    value="{{customerId}}"
+                    required="true"
+                    min="1"
+                    step="1"
+            ></oj-input-number>
+
+            <oj-select-single
+                    label-hint="Liability Type"
+                    data="[[liabilityTypeDataProvider]]"
+                    value="{{liabilityType}}"
+                    required="true"
+                    placeholder="Select type"
+                    disabled="true"
+            ></oj-select-single>
+
+            <oj-input-number
+                    label-hint="Liability Value"
+                    value="{{liabilityValue}}"
+                    required="true"
+                    min="0.01"
+                    step="0.01"
+            ></oj-input-number>
+
+            <oj-input-number
+                    label-hint="Annual Interest Rate (%)"
+                    value="{{annualInterestRate}}"
+                    required="true"
+                    min="0"
+                    max="100"
+                    step="0.01"
+            ></oj-input-number>
+
+            <!-- Separate label for Interest Pay Back Date -->
+            <oj-label>
+                Interest Pay Back Date
+            </oj-label>
+            <oj-c-date-picker
+                    value="{{interestPayBackDate}}"
+                    required="true"
+                    picker-mode="dialog"
+                    date-time-format-options='{"year":"numeric","month":"2-digit","day":"2-digit"}'
+            ></oj-c-date-picker>
+
+            <!-- Separate label for Maturity Date -->
+            <oj-label>
+                Maturity Date
+            </oj-label>
+            <oj-c-date-picker
+                    value="{{maturityDate}}"
+                    required="true"
+                    picker-mode="dialog"
+                    date-time-format-options='{"year":"numeric","month":"2-digit","day":"2-digit"}'
+            ></oj-c-date-picker>
+        </oj-form-layout>
+
+        <oj-button on-oj-action="[[submitPurchase]]" class="oj-sm-margin-2x-top" id="submitButton">
+            Submit
+        </oj-button>
+
+        <div class="oj-sm-margin-2x-top">
+            <oj-bind-if test="[[submitMessage() !== '']]">
+                <oj-message-summary>
+                    <oj-bind-text value="[[submitMessage]]"></oj-bind-text>
+                </oj-message-summary>
+            </oj-bind-if>
+        </div>
+    </div>
+</div>

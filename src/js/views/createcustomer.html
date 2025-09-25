@@ -1,0 +1,58 @@
+<h2 class="text-center my-4">Create Customer</h2>
+
+<oj-validation-group id="customerForm" on-valid-changed="[[groupValidChanged]]">
+<div class="container" data-bind="with: $data">
+  <h6><oj-bind-text value="{{message}}"></oj-bind-text></h6>
+
+  <oj-form-layout class="p-4 shadow rounded bg-light">
+
+    <div class="mb-3">
+      <oj-label for="customerName" class="form-label">Name</oj-label>
+      <oj-input-text id="customerName" 
+        value="{{customerName}}" 
+        placeholder="Enter Name" 
+        async-validators ="[[ [nameLengthValidator]  ]]"
+        required="true" >
+    </oj-input-text>
+    </div>
+
+    <div class="mb-3">
+      <oj-label for="email" class="form-label">Email</oj-label>
+      <oj-input-text id="email"
+               type="email"
+               value="{{email}}"
+               placeholder="Enter Email"
+               validators="[[ [emailValidator] ]]"
+               required="true">
+      </oj-input-text>
+    </div>
+
+    <div class="mb-3">
+      <oj-label for="type" class="form-label">Type</oj-label>
+      <oj-input-text id="type" 
+                value="{{type}}" 
+                placeholder="Enter Type" 
+                required="true" >
+    </oj-input-text>
+    </div>
+
+    <div class="mb-3">
+      <oj-label for="age" class="form-label">Age</oj-label>
+      <oj-input-text id="age"
+               type="number"
+               value="{{age}}"
+               placeholder="Enter Age"
+               validators="[[ [ageValidator] ]]"
+               required="true">
+      </oj-input-text>
+    </div>
+
+    <oj-button class="btn btn-primary w-100" 
+               on-oj-action="[[createCustomer]]" 
+               disabled="[[isFormInvalid || isProcessing]]">
+      Submit
+    </oj-button>
+
+  </oj-form-layout>
+</div>
+</oj-validation-group>

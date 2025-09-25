@@ -1,0 +1,65 @@
+<div id="customerView" class="oj-flex oj-sm-padding-4x">
+    <div class="oj-flex-item">
+        <h2 class="oj-text-primary">Customer List</h2>
+
+        <!-- Info message -->
+        <h4 class="oj-text-success">
+            <oj-bind-text value="[[message]]"></oj-bind-text>
+        </h4>
+
+        <!-- Button to fetch customers -->
+        <div class="oj-flex oj-sm-margin-2x-top oj-sm-margin-2x-bottom">
+            <oj-button id="fetchBtn" on-oj-action="[[getAllCustomers]]">
+                Get All Customers
+            </oj-button>
+        </div>
+
+        <!-- Table using 'columns' attribute -->
+        <oj-table
+                id="customerTable"
+                aria-label="Customers Table"
+                data="[[dataProvider]]"
+                style="width: 100%;"
+                columns='[
+                {
+                    "headerText": "ID",
+                    "field": "id",
+                    "sortProperty": "id",
+                    "resizable": "enabled",
+                    "id": "id"
+                },
+                {
+                    "headerText": "Name",
+                    "field": "name",
+                    "sortProperty": "name",
+                    "resizable": "enabled",
+                    "id": "name"
+                },
+                {
+                    "headerText": "Email",
+                    "field": "email",
+                    "resizable": "enabled",
+                    "id": "email"
+                },
+                {
+                    "headerText": "Type",
+                    "field": "type",
+                    "resizable": "enabled",
+                    "id": "type"
+                },
+                {
+                    "headerText": "Age",
+                    "field": "age",
+                    "resizable": "enabled",
+                    "id": "age"
+                },
+                {
+                    "headerText": "Created At",
+                    "field": "createdAt",
+                    "resizable": "enabled",
+                    "id": "createdAt"
+                }
+            ]'>
+        </oj-table>
+    </div>
+</div>

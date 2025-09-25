@@ -1,0 +1,58 @@
+<div class="oj-hybrid-padding">
+  <oj-input-text id="customerId" value="C001">
+  
+  </oj-input-text>
+  <br/><br/>
+  <oj-input-text id="userName" value="[[userName]]">
+  </oj-input-text>
+
+  <oj-input-text id="firstName" value="{{firstName}}">
+  </oj-input-text>
+
+  <oj-input-text id="lastName" value="{{lastName}}">
+  </oj-input-text>
+
+  <h2>Printing the value: </h2>
+
+  UserName: <oj-bind-text value="{{userName}}"></oj-bind-text><br/>
+  First Name: <oj-bind-text value="{{firstName}}"></oj-bind-text><br/>
+  Last Name: <oj-bind-text value="{{lastName}}"></oj-bind-text><br/>
+  Full Name: <oj-bind-text value="{{firstName + ' ' + lastName}}"></oj-bind-text><br/>
+
+
+  <oj-label for="customerType">Customer Type</oj-label>
+      <oj-select-single 
+      id="customerType" 
+      placeholder="select"
+      data="[[dataProvider]]" 
+      value="{{selectVal}}">
+      </oj-select-single>	
+  <br/><br/>
+  
+
+<oj-label for="genderRadio">Gender</oj-label>
+  <oj-radioset id="genderRadio" value="{{gender}}">
+    <oj-option value="Male">Male</oj-option>
+    <oj-option value="Female">Female</oj-option>
+  </oj-radioset>
+  <br/><br/>
+
+  <oj-label for="visitPurpose">Visit Purpose</oj-label>
+  <oj-checkboxset id="visitPurpose" value="{{visitPurpose}}">
+    <oj-option value="Personal">Personal</oj-option>
+    <oj-option value="Official">Official</oj-option>
+    <oj-option value="Meeting">Meeting</oj-option>
+  </oj-checkboxset>
+  <br/><br/>
+
+  <oj-button>
+    Click Me
+  </oj-button>
+</div>
+
+<!--observable knockout js se aata h, agr koi ye h to vo changes se affect hoga
+    knockout should be 1st in the define alwzz
+     {{- two way binding
+    [[ - one way 
+    combobox (can select from dropdown if available but accepts custom value too),
+     single select(only things from dropdown can be accepted) and input text-->

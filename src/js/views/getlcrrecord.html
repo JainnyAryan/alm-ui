@@ -1,0 +1,28 @@
+<h2>LCR Records</h2>
+<oj-table
+        aria-label="LCR Records Table"
+        data="[[lcrRecordsDataProvider]]"
+        columns='[{"headerText": "Record ID", "field": "recordId"},
+              {"headerText": "Current Reserves", "field": "currentReserves"},
+              {"headerText": "Scheduled Outflow", "field": "scheduledOutflow"},
+              {"headerText": "Scheduled Inflow", "field": "scheduledInflow"},
+              {"headerText": "Default Rate", "field": "defaultRate"},
+              {"headerText": "Prediction Period", "field": "predictionPeriod"},
+              {"headerText": "Daily Withdrawal Rate", "field": "dailyWithdrawalRate"},
+              {"headerText": "Timestamp", "field": "timeStamp"},
+              {"headerText": "LCR Value", "field": "lcrValue"},
+              {"headerText": "LCR Status", "field": "lcrStatus"}]'
+>
+</oj-table>
+
+<oj-button on-oj-action="[[fetchLcrRecords]]" class="oj-sm-margin-2x-top">
+    Refresh Records
+</oj-button>
+
+<div class="oj-sm-margin-2x-top">
+    <oj-bind-if test="[[errorMessage() !== '']]">
+        <oj-message-summary>
+            <oj-bind-text value="[[errorMessage]]"></oj-bind-text>
+        </oj-message-summary>
+    </oj-bind-if>
+</div>

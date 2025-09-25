@@ -1,0 +1,32 @@
+<div id="loanActivityView" class="oj-flex oj-sm-padding-4x">
+    <div class="oj-flex-item oj-sm-12">
+        <h2 class="oj-text-primary">Loan Activity Records</h2>
+
+        <!-- Fetch Button -->
+        <div class="oj-sm-margin-2x-bottom">
+            <oj-button on-oj-action="[[fetchLoanActivity]]">Get Loan Activity</oj-button>
+        </div>
+
+        <!-- Loan Activity Table -->
+        <oj-table
+                data="[[loanActivityDataProvider]]"
+                id="loanActivityTable"
+                aria-label="Loan Activity Table"
+                style="width: 100%;"
+                columns='[
+        { "headerText": "Record ID", "field": "recordId", "resizable": "enabled", "id": "recordId" },
+        { "headerText": "Customer ID", "field": "loanApplicationDto.customerId", "resizable": "enabled", "id": "customerId" },
+        { "headerText": "Loan Type", "field": "loanApplicationDto.loanType", "resizable": "enabled", "id": "loanType" },
+        { "headerText": "Requested Amount", "field": "loanApplicationDto.requestedAmount", "resizable": "enabled", "id": "requestedAmount" },
+        { "headerText": "Risk Tier", "field": "riskTier", "resizable": "enabled", "id": "riskTier" },
+        { "headerText": "Loan Status", "field": "loanStatus", "resizable": "enabled", "id": "loanStatus" },
+        { "headerText": "Status Description", "field": "loanStatusDescription", "resizable": "enabled", "id": "statusDesc" }
+      ]'>
+        </oj-table>
+
+        <!-- Message -->
+        <div class="oj-sm-margin-2x-top">
+            <oj-bind-text value="[[statusMessage]]"></oj-bind-text>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,35 @@
+<div class="oj-flex oj-sm-padding-4x" style="width: 100%;">
+    <div class="oj-flex-item oj-sm-12 oj-md-6">
+        <h2 class="oj-text-primary" style="margin-bottom: 1.5rem;">Sell Bond</h2>
+
+        <oj-form-layout label-edge="top" max-columns="1" style="gap: 1rem;">
+            <oj-input-number
+                    label-hint="Customer ID"
+                    value="{{customerId}}"
+                    required="true"
+                    min="1"
+                    step="1"
+            ></oj-input-number>
+
+            <oj-input-number
+                    label-hint="Liability ID"
+                    value="{{liabilityId}}"
+                    required="true"
+                    min="1"
+                    step="1"
+            ></oj-input-number>
+        </oj-form-layout>
+
+        <oj-button on-oj-action="[[submitSellBond]]" class="oj-sm-margin-2x-top" id="submitButton">
+            Submit
+        </oj-button>
+
+        <div class="oj-sm-margin-2x-top">
+            <oj-bind-if test="[[submitMessage() !== '']]">
+                <oj-message-summary>
+                    <oj-bind-text value="[[submitMessage]]"></oj-bind-text>
+                </oj-message-summary>
+            </oj-bind-if>
+        </div>
+    </div>
+</div>

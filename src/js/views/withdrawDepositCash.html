@@ -1,0 +1,48 @@
+<div id="cashOperationView" class="oj-flex oj-sm-padding-4x">
+    <div class="oj-flex-item oj-sm-12 oj-md-6">
+        <h2 class="oj-text-primary">Cash Account Operation</h2>
+
+        <oj-form-layout label-edge="top" max-columns="1">
+
+            <oj-select-single
+                    label-hint="Operation Type"
+                    value="{{operationType}}"
+                    required
+                    data="[[operationTypeDataProvider]]"
+                    option-label="label"
+                    option-value="value">
+            </oj-select-single>
+
+            <oj-input-number
+                    label-hint="Liability ID"
+                    value="{{liabilityId}}"
+                    required="true"
+                    min="1"
+                    step="1"
+            >
+            </oj-input-number>
+
+            <oj-input-number
+                    label-hint="Amount"
+                    value="{{amount}}"
+                    required="true"
+                    min="0.01"
+                    step="0.01"
+            >
+            </oj-input-number>
+
+        </oj-form-layout>
+
+        <oj-button on-oj-action="[[submitOperation]]" class="oj-sm-margin-2x-top">
+            Submit
+        </oj-button>
+
+        <div class="oj-sm-margin-2x-top">
+            <oj-bind-if test="[[submitMessage() !== '']]">
+                <oj-message-summary>
+                    <oj-bind-text value="[[submitMessage]]"></oj-bind-text>
+                </oj-message-summary>
+            </oj-bind-if>
+        </div>
+    </div>
+</div>
